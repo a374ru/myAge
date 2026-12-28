@@ -113,36 +113,33 @@ export class CalcService {
     },
   ]
 
-  person = [<Residents>{}];
+  person: Residents[] = [];
 
   constructor() {
-    // Входят данные с днюхой из сервиса конектора 
+    // Входят данные с днюхой из сервиса конектора
 
   }
 
 
-  installDay() {
+  installDay(): Residents[] {
+    const theMoment = Date.now();
 
-    let theMoment = new Date().getTime();
+    this.person = this.residents
+      .map((item) => {
+        const birthDate = new Date(`${item.dateOfBirth}T00:00:01`).getTime();
+        return {
+          ...item,
+          day: Math.floor((theMoment - birthDate) / 86400 / 1000)
+        };
+      })
+      .sort((a, b) => (b.day ?? 0) - (a.day ?? 0));
 
-    for (const item of this.residents) {
-      let a = item.dateOfBirth+'T00:00:01';
-      let bb = new Date(a)
-      let b = new Date(a).getTime();
-      let c = (theMoment - b) / 86400 / 1000;
-      item.day = Math.floor(c);
-
-      this.person.push(item);
-      console.log(bb, item.fnm);
-      
-    }
-
-    return this.person
+    return this.person;
   }
 
   stars(){
-  
-  
+
+
   }
 
 
