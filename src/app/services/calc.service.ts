@@ -123,13 +123,16 @@ export class CalcService {
 
   installDay(): Residents[] {
     const theMoment = Date.now();
+    const today = new Date(theMoment);
+    const todayUtc = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
 
     this.person = this.residents
       .map((item) => {
-        const birthDate = new Date(`${item.dateOfBirth}T00:00:01`).getTime();
+        const [year, month, day] = item.dateOfBirth.split('-').map(Number);
+        const birthDate = Date.UTC(year, month - 1, day);
         return {
           ...item,
-          day: Math.floor((theMoment - birthDate) / 86400 / 1000)
+          day: Math.floor((todayUtc - birthDate) / 86400000)
         };
       })
       .sort((a, b) => (b.day ?? 0) - (a.day ?? 0));
